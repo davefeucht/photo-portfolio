@@ -14,7 +14,7 @@
     "mobx-react": "^9.1.1",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
-    "react-router-dom": "^6.27.0"
+    "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^2.0.2",
@@ -71,7 +71,7 @@
     "typescript": "^5.9.3",
     "webpack": "^5.104.1",
     "webpack-cli": "5.1.4",
-    "webpack-dev-server": "^5.2.5",
+    "webpack-dev-server": "^5.2.6",
     "webpack-merge": "^6.0.1"
   },
   "scripts": {
