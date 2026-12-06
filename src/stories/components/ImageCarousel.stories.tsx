@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-webpack5';
 import Image1 from 'stories/static/Image1.jpg';
 import Image2 from 'stories/static/Image2.jpg';
 import Image3 from 'stories/static/Image3.jpg';

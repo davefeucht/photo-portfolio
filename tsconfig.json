@@ -15,7 +15,7 @@
       "jsx": "react",
       "allowJs": true,
       "sourceMap": true,
-      "moduleResolution": "node",
+      "moduleResolution": "bundler",
       "lib": [
         "DOM",
         "ESNext"

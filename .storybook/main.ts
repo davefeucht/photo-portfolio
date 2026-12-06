@@ -1,5 +1,13 @@
+// This file has been automatically migrated to valid ESM format by Storybook.
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
 import type { StorybookConfig } from "@storybook/react-webpack5";
 import { dirname, join, resolve } from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const require = createRequire(import.meta.url);
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -12,11 +20,9 @@ const config: StorybookConfig = {
     stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
     addons: [
         getAbsolutePath("@storybook/addon-links"),
-        getAbsolutePath("@storybook/addon-essentials"),
         getAbsolutePath("@storybook/addon-onboarding"),
-        getAbsolutePath("@storybook/addon-interactions"),
         getAbsolutePath("@storybook/addon-webpack5-compiler-swc"),
-        "@chromatic-com/storybook"
+        getAbsolutePath("@storybook/addon-docs")
     ],
 
     framework: {
