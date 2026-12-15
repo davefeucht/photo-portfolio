@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import Categories from 'components/Categories/Categories';
 import * as React from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import StateStore from 'StateStore/store';
 import { StoreContext } from 'utils/StoreContext';
 import WordpressAPI from 'utils/WordpressAPI';
@@ -20,9 +20,7 @@ test('Category list displays', async () => {
                     <Route
                         path="/"
                         element={(
-                            <Categories
-                                categoryList={categories}
-                            />
+                            <Categories />
                         )}
                     />
                 </Routes>

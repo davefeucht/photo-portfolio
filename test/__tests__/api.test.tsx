@@ -98,7 +98,7 @@ describe("API", () => {
 
         axiosMock.onGet(`https://${siteUrl}/wp-json/wp/v2/posts?categories=${categories[0].id}&per_page=20`).reply(200, posts);
 
-        const returnedPosts = await api.getPosts(categories[0].id);
+        const returnedPosts = await api.getPosts(categories[0].id.toString());
 
         expect(returnedPosts).toEqual(posts);
     });
@@ -108,7 +108,7 @@ describe("API", () => {
 
         axiosMock.onGet(`https://${siteUrl}/wp-json/wp/v2/posts/${posts[0].id}`).reply(200, posts[0]);
 
-        const returnedPost = await api.getPost(posts[0].id);
+        const returnedPost = await api.getPost(posts[0].id.toString());
 
         expect(returnedPost).toEqual(posts[0]);
     });
@@ -175,7 +175,7 @@ describe("API", () => {
 
         axiosMock.onGet(`https://${siteUrl}/wp-json/wp/v2/pages/${pages[0].id}`).reply(200, pages[0]);
 
-        const returnedPage = await api.getPage(pages[0].id);
+        const returnedPage = await api.getPage(pages[0].id.toString());
 
         expect(returnedPage).toEqual(pages[0]);
     });

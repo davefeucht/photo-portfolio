@@ -83,3 +83,16 @@ export const setPostRect = (image: HTMLImageElement, screenWidth: number, screen
     postElement.style.left = position.left;
     postElement.style.top = position.top;
 };
+
+export const postToVisiblePost = (post: Post, tagNames: string[], imageUrl: string): VisiblePost => {
+    return ({
+        postId: post.id,
+        postTitle: post.title.rendered,
+        tags: post.tags,
+        tagNames: tagNames,
+        fullImageUrl: imageUrl,
+        width: 0,
+        height: 0,
+        featured_media: post.featured_media
+    });
+};

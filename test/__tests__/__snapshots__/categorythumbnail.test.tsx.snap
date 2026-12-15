@@ -2,6 +2,7 @@
 
 exports[`CategoryThumbnail displays 1`] = `
 <a
+  data-discover="true"
   href="/category/5"
 />
 `;

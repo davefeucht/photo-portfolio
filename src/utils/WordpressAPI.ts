@@ -3,6 +3,7 @@ import axios from 'axios';
 import {
     API,
     CategoriesResponse,
+    Category,
     CategoryResponse,
     MediaResponse,
     PageResponse,
@@ -47,6 +48,15 @@ class WordpressAPI implements API {
         return categories;
     };
 
+    getCategory = async(categoryId: string | undefined) => {
+        const getCategoryURI = `https://${this.siteUrl}/wp-json/wp/v2/categories/${categoryId}`;
+
+        const response = await axios.get(getCategoryURI);
+        const category = response.data as Category;
+
+        return category;
+    }
+
     getCategoryImage = async (categoryId: number) => {
         // Define the request string to get the posts for this category
         const getCategoryPostURI = `https://${this.siteUrl}/wp-json/wp/v2/posts?categories=${categoryId}`;
@@ -82,7 +92,7 @@ class WordpressAPI implements API {
         return fullImageUrl;
     };
 
-    getPosts = async (categoryId: number) => {
+    getPosts = async (categoryId: string | undefined) => {
         const getPostsURI = `https://${this.siteUrl}/wp-json/wp/v2/posts?categories=${categoryId}&per_page=20`;
         const response: PostsResponse = await axios.get(getPostsURI);
         const posts = response.data;
@@ -90,7 +100,7 @@ class WordpressAPI implements API {
         return posts;
     };
 
-    getPost = async (postId: number) => {
+    getPost = async (postId: string | undefined) => {
         const getPostURI = `https://${this.siteUrl}/wp-json/wp/v2/posts/${postId}`;
         const response: PostResponse = await axios.get(getPostURI);
         const post = response.data;
@@ -136,7 +146,7 @@ class WordpressAPI implements API {
         return pages;
     };
 
-    getPage = async (pageId: number) => {
+    getPage = async (pageId: string | undefined) => {
         const getPagesURI = `https://${this.siteUrl}/wp-json/wp/v2/pages/${pageId}`;
         const response: PageResponse = await axios.get(getPagesURI);
         const page = response.data;

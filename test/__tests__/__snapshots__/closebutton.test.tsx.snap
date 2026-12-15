@@ -6,6 +6,7 @@ exports[`CloseButton displays 1`] = `
   role="button"
 >
   <a
+    data-discover="true"
     href="/category/undefined"
   >
     <div

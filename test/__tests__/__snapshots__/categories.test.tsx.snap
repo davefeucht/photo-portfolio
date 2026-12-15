@@ -6,6 +6,7 @@ exports[`Category list displays 1`] = `
   style="grid-template-columns: repeat(4, 1fr); gap: 0;"
 >
   <a
+    data-discover="true"
     href="/category/1"
   >
     <li

@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import Category from 'components/Category/Category';
 import * as React from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import StateStore from 'StateStore/store';
 import { StoreContext } from 'utils/StoreContext';
 

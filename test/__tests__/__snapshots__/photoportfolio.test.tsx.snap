@@ -45,6 +45,7 @@ exports[`Photo Portfolio Renders properly landscape 1`] = `
       style="grid-template-columns: repeat(4, 1fr); gap: 0;"
     >
       <a
+        data-discover="true"
         href="/category/1"
       >
         <li
@@ -123,6 +124,7 @@ exports[`Photo Portfolio Renders properly portrait 1`] = `
       style="grid-template-columns: repeat(4, 1fr); gap: 0;"
     >
       <a
+        data-discover="true"
         href="/category/1"
       >
         <li

@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import Footer from 'components/Footer/Footer';
 import * as React from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 test('Footer displays', async () => {
     const { container } = render(

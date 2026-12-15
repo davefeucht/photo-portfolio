@@ -1,6 +1,6 @@
 import { ImageListItem, ImageListItemBar } from '@mui/material';
 import * as React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 
 interface Props {
     id: number;
@@ -22,7 +22,7 @@ const ThumbnailRenderer: React.FC<Props> = ({ id, name, thumbnailUrl, variant })
                     <img
                         src={thumbnailUrl}
                         alt={name}
-                        loading="lazy"
+                        loading="eager"
                     />
                     {variant === 'category' && (
                         <ImageListItemBar

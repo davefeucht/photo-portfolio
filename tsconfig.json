@@ -1,7 +1,7 @@
 {
     "compilerOptions": {
       "outDir": "./build/",
-      "baseUrl": "./src",
+      "rootDir": "./",
 
       "noImplicitAny": true,
       "strictNullChecks": true,
@@ -10,16 +10,24 @@
 
       "noEmitOnError": true,
       "esModuleInterop": true,
-      "module": "es6",
-      "target": "es5",
+      "module": "es2022",
+      "target": "es2025",
       "jsx": "react",
       "allowJs": true,
       "sourceMap": true,
       "moduleResolution": "bundler",
+      "paths": {
+        "*": ["./src/*"],
+        "components": ["./src/components/*"],
+        "theme": ["./src/theme/*"],
+        "utils": ["./src/utils/*"]
+      },
       "lib": [
         "DOM",
         "ESNext"
-      ]
+      ],
+      "types": ["*"]
     },
-    "exclude": ["node", "node_modules", "dist"]
+    "include": ["src/**/*", "test/**/*"],
+    "exclude": ["node", "node_modules", "build", "coverage"]
   }

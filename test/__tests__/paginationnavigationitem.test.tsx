@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import PaginationNavigationItem from 'components/PaginationNavigationItem/PaginationNavigationItem';
 import * as React from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 const content = '1';
 const selectedState = 'selected';

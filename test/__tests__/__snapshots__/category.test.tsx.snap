@@ -10,6 +10,7 @@ exports[`Category displays 1`] = `
     style="grid-template-columns: repeat(3, 1fr); gap: 0;"
   >
     <a
+      data-discover="true"
       href="/category/1/post/1"
     >
       <li
@@ -26,6 +27,7 @@ exports[`Category displays 1`] = `
       </li>
     </a>
     <a
+      data-discover="true"
       href="/category/1/post/2"
     >
       <li

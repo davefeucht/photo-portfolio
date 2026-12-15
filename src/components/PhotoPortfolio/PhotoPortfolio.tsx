@@ -5,29 +5,20 @@
 
 import './PhotoPortfolio.css';
 
-import Categories from 'components/Categories/Categories';
-import Category from 'components/Category/Category';
 import Menu from 'components/Menu/Menu';
-import Page from 'components/Page/Page';
-import Post from 'components/Post/Post';
 import TitleBar from 'components/TitleBar/TitleBar';
 import { observer } from 'mobx-react';
 import * as React from 'react';
-import { useEffect } from 'react';
-import {
-    Route,
-    Routes,
-    useParams
-} from 'react-router-dom';
+import { useContext, useEffect } from 'react';
+import { Outlet } from 'react-router';
 import { StoreContext } from 'utils/StoreContext';
-import { Store } from 'utils/types';
 
-interface PhotoPortfolioProps {
-    stateStore: Store
-}
+const PhotoPortfolio: React.FC = () => {
+    const store = useContext(StoreContext);
 
-const PhotoPortfolio: React.FC<PhotoPortfolioProps> = ({ stateStore }) => {
-    const { categoryId, pageId } = useParams();
+    if (!store) {
+        return (<></>);
+    }
 
     const setColumns = (width: number, height: number) => {
         if ((width < height)) {
@@ -38,16 +29,16 @@ const PhotoPortfolio: React.FC<PhotoPortfolioProps> = ({ stateStore }) => {
     };
 
     const updateScreenSize = () => {
-        stateStore.setScreenInfo(window.innerWidth, window.innerHeight);
+        store.setScreenInfo(window.innerWidth, window.innerHeight);
         setColumns(window.innerWidth, window.innerHeight);
     };
 
     useEffect(() => {
-        stateStore.getCategories();
-        stateStore.getPages();
+        store.getCategories();
+        store.getPages();
 
-        stateStore.setScreenInfo(window.innerWidth, window.innerHeight);
-        setColumns(stateStore.screenInfo.width, stateStore.screenInfo.height);
+        store.setScreenInfo(window.innerWidth, window.innerHeight);
+        setColumns(store.screenInfo.width, store.screenInfo.height);
         window.addEventListener('resize', updateScreenSize);
 
         return () => {
@@ -56,43 +47,13 @@ const PhotoPortfolio: React.FC<PhotoPortfolioProps> = ({ stateStore }) => {
     }, []);
 
     return (
-        <StoreContext.Provider value={stateStore}>
-            <div className="app">
-                <TitleBar />
-                <div className="photo-portfolio">
-                    <Routes>
-                        <Route
-                            path="/"
-                            element={(
-                                <Categories
-                                    categoryList={stateStore.categoryList}
-                                />
-                            )}
-                        />
-                        <Route
-                            path="page/:pageId"
-                            element={(
-                                <Page key={pageId} />
-                            )}
-                        />
-                        <Route
-                            path="category/:categoryId"
-                            element={(
-                                <Category key={categoryId} />
-                            )}
-                        >
-                            <Route
-                                path="post/:postId"
-                                element={(
-                                    <Post />
-                                )}
-                            />
-                        </Route>
-                    </Routes>
-                </div>
-                <Menu stateStore={stateStore} />
+        <div className="app">
+            <TitleBar />
+            <div className="photo-portfolio">
+                <Outlet />
             </div>
-        </StoreContext.Provider>
+            <Menu stateStore={store} />
+        </div>
     );
 };
 

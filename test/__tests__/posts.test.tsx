@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import Posts from 'components/Posts/Posts';
 import * as React from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import { Post as PostState } from 'utils/types';
 
 const posts: PostState[] = [

@@ -16,6 +16,7 @@ exports[`PostTitlebar displays 1`] = `
       </div>
       <button
         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-53g0n7-MuiButtonBase-root-MuiIconButton-root"
+        style="color: inherit;"
         tabindex="0"
         type="button"
       >

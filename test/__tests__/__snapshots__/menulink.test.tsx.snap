@@ -2,6 +2,7 @@
 
 exports[`MenuLink displays 1`] = `
 <a
+  data-discover="true"
   href="/page/150"
 >
   <p

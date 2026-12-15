@@ -69,6 +69,12 @@ export interface Category {
     parent: number
 }
 
+export interface CategoryRouteResponse {
+    posts: Post[];
+    categoryName: string;
+    imageUrls: string[];
+}
+
 export interface CategoryResponse {
     data: Category
 }
@@ -101,6 +107,12 @@ export interface Post {
     categories: number[],
     tags: number[],
     thumbnail_image: string
+}
+
+export interface PostRouteResponse {
+    post: Post;
+    tagNames: string[];
+    postImageUrl: string;
 }
 
 export interface PostResponse {
@@ -167,14 +179,15 @@ export interface API {
     getPostThumbnail(featuredImage: number): Promise<string>,
     getSiteInfo(): Promise<string>,
     getCategories(): Promise<Category[]>,
+    getCategory(categoryId: string | undefined): Promise<Category>,
     getCategoryImage(categoryId: number): Promise<string>,
-    getPosts(categoryId: number): Promise<Post[]>,
-    getPost(postId: number): Promise<Post>,
+    getPosts(categoryId: string | undefined): Promise<Post[]>,
+    getPost(postId: string | undefined): Promise<Post>,
     getCategoryInfo(categoryId: number): Promise<Category>,
     getPostImage(image: number): Promise<string>,
     getTagNames(tags: number[]): Promise<string[]>,
     getPages(): Promise<Page[]>,
-    getPage(pageId: number): Promise<Page>
+    getPage(pageId: string | undefined): Promise<Page>
 }
 
 export interface Store {
@@ -190,15 +203,12 @@ export interface Store {
     pages: Page[],
     currentPageData: Page,
     maxItemsPerPage: number,
-    getPosts(categoryId: number): void,
     getSiteInfo(): void,
     getCategories(): void,
     getPages(): void,
     getCategoryImage(categoryId: number): Promise<string>,
-    getPost(postId: number): void,
     getTagNames(tagIds: number[]): Promise<string[]>,
     getPostImage(mediaId: number): Promise<string>,
-    getPage(pageId: number): void;
     setMenuState(state: string): void,
     toggleMenuState(): void,
     setApplicationRoot(element: HTMLElement): void,
