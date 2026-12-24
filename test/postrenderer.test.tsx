@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import PostRenderer from 'components/Post/PostRenderer';
 import * as React from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 import { visiblePost } from './data/testData';
 

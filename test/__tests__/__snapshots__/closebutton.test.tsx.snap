@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`CloseButton displays 1`] = `
 <div
@@ -6,6 +6,7 @@ exports[`CloseButton displays 1`] = `
   role="button"
 >
   <a
+    data-discover="true"
     href="/category/undefined"
   >
     <div

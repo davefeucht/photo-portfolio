@@ -1,33 +1,55 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import Categories from 'components/Categories/Categories';
+import Category from 'components/Category/Category';
+import Post from 'components/Post/Post';
 import * as React from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { createRoutesStub } from 'react-router';
 import StateStore from 'StateStore/store';
 import { StoreContext } from 'utils/StoreContext';
-import WordpressAPI from 'utils/WordpressAPI';
+
+import { categories, categoriesWithPosts, postsWithTagNames } from '../data/testData';
 
 jest.mock('utils/WordpressAPI');
 
 test('Category list displays', async () => {
     const store = new StateStore();
-    const api = new WordpressAPI(store.siteInfo.siteUrl);
-    const categories = await api.getCategories();
     store.setCategoryList(categories);
+
+    const StubRouter = createRoutesStub([
+        {
+            id: "categories",
+            index: true,
+            Component: Categories,
+            HydrateFallback: () => <div>Loading categories...</div>,
+            loader: async () => {
+                return (categories);
+            }
+        },
+        {
+            id: "category",
+            path: "category/:categoryId",
+            Component: Category,
+            HydrateFallback: () => <div>Loading category...</div>,
+            loader: async () => {
+                return (categoriesWithPosts[0]);
+            },
+            children: [
+                {
+                    id: "post",
+                    path: "post/:postId",
+                    Component: Post,
+                    HydrateFallback: () => <div>Loading post...</div>,
+                    loader: async () => {
+                        return (postsWithTagNames[0]);
+                    }
+                }
+            ]
+        }
+    ]);
     const { container } = render(
-        <MemoryRouter>
-            <StoreContext.Provider value={store}>
-                <Routes>
-                    <Route
-                        path="/"
-                        element={(
-                            <Categories
-                                categoryList={categories}
-                            />
-                        )}
-                    />
-                </Routes>
-            </StoreContext.Provider>
-        </MemoryRouter>
+        <StoreContext.Provider value={store}>
+            <StubRouter initialEntries={["/"]} />
+        </StoreContext.Provider>
     );
     await waitFor(() => expect(screen.getByText(categories[0].name)).toBeInTheDocument());
     expect(container.firstChild).toMatchSnapshot();

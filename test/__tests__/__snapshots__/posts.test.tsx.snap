@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Posts displays 1`] = `
 <ul
@@ -6,6 +6,7 @@ exports[`Posts displays 1`] = `
   style="grid-template-columns: repeat(3, 1fr); gap: 0;"
 >
   <a
+    data-discover="true"
     href="/post/887"
   >
     <li
@@ -22,6 +23,7 @@ exports[`Posts displays 1`] = `
     </li>
   </a>
   <a
+    data-discover="true"
     href="/post/889"
   >
     <li

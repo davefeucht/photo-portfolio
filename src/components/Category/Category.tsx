@@ -4,37 +4,49 @@
 
 import './Category.css';
 
-import { observer } from 'mobx-react';
+import { ImageList } from '@mui/material';
+import ThumbnailRenderer from 'components/ThumbnailRenderer/ThumbnailRenderer';
 import * as React from 'react';
-import { useContext, useEffect } from 'react';
 import {
-    useParams
-} from 'react-router-dom';
-import { StoreContext } from 'utils/StoreContext';
+    Outlet,
+    useRouteLoaderData
+} from 'react-router';
 
-import { Store } from '../../utils/types';
-import CategoryRenderer from './CategoryRenderer';
+import { CategoryRouteResponse } from '../../utils/types';
 
 const Category: React.FC = () => {
-    const { categoryId } = useParams();
-    const store = useContext(StoreContext) as Store;
+    const categoryData = useRouteLoaderData<CategoryRouteResponse>("category");
 
-    useEffect(() => {
-        // Set current category ID to state store, and let it fetch category posts when this ID changes
-        if (categoryId) {
-            store.setCurrentCategoryId(parseInt(categoryId));
-            store.getPosts(parseInt(categoryId));
-        }
-    }, [categoryId]);
+    if (!categoryData) {
+        return (<></>);
+    }
 
     return (
-        <CategoryRenderer
-            currentCategoryName={store.currentCategoryName}
-            currentCategoryPosts={store.currentCategoryPosts}
-        />
+        <>
+            <ImageList
+                gap={0}
+                rowHeight={(window.innerHeight - 64) / 2}
+                cols={3}
+                variant="standard"
+                sx={{ margin: 0, width: "100vw", height: "100%" }}
+            >
+                {categoryData.posts.map((post, index) => {
+                    return (
+                        <ThumbnailRenderer
+                            key={post.id.toString()}
+                            name={post.title.rendered}
+                            id={post.id}
+                            thumbnailUrl={categoryData.imageUrls[index]}
+                            variant="post"
+                        />
+                    );
+                })}
+            </ImageList>
+            <Outlet />
+        </>
     );
 };
 
 Category.displayName = 'Category';
 
-export default observer(Category);
+export default Category;

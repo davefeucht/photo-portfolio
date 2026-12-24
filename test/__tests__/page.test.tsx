@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import Page from 'components/Page/Page';
 import * as React from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { createRoutesStub } from 'react-router';
 import StateStore from 'StateStore/store';
 import { StoreContext } from 'utils/StoreContext';
 
@@ -11,19 +11,23 @@ jest.mock('../../src/utils/WordpressAPI');
 
 test('Page displays', async () => {
     const store = new StateStore();
+
+    const StubRouter = createRoutesStub([
+        {
+            id: "page",
+            path: "page/:pageId",
+            Component: Page,
+            HydrateFallback: () => <div>Loading page...</div>,
+            loader: async () => {
+                return (pages[0]);
+            }
+        }
+    ]);
+
     const { container } = render(
-        <MemoryRouter initialEntries={['/page/1']}>
-            <StoreContext.Provider value={store}>
-                <Routes>
-                    <Route
-                        path="page/:pageId"
-                        element={(
-                            <Page />
-                        )}
-                    />
-                </Routes>
-            </StoreContext.Provider>
-        </MemoryRouter>
+        <StoreContext.Provider value={store}>
+            <StubRouter initialEntries={["/page/1"]} />
+        </StoreContext.Provider>
     );
 
     await waitFor(() => expect(screen.getByText(pages[0].title.rendered)).toBeInTheDocument());

@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Category list displays 1`] = `
 <ul
@@ -6,6 +6,7 @@ exports[`Category list displays 1`] = `
   style="grid-template-columns: repeat(4, 1fr); gap: 0;"
 >
   <a
+    data-discover="true"
     href="/category/1"
   >
     <li

@@ -84,19 +84,6 @@ class StateStore implements Store {
         makeAutoObservable(this);
     }
 
-    getPosts = async (categoryId: number) => {
-        const posts = await this.api.getPosts(categoryId)
-        this.setCategoryPosts(posts);
-        const thumbnailUrls = await Promise.all(
-            posts.map(post => {
-                return this.getPostThumbnail(post.featured_media);
-            })
-        )
-        thumbnailUrls.forEach((thumbnailUrl, index) => {
-            this.setThumbnailImageUrl({ post_index: index, image_url: thumbnailUrl})
-        })
-    }
-
     getPostThumbnail = async (featuredImage: number) => {
         return await this.api.getPostThumbnail(featuredImage);
     }
@@ -120,25 +107,12 @@ class StateStore implements Store {
         return await this.api.getCategoryImage(categoryId);
     };
 
-    getPost = async (postId: number) => {
-        const post = await this.api.getPost(postId);
-        const tagNames = await this.getTagNames(post.tags);
-        const postImageUrl = await this.getPostImage(post.featured_media);
-
-        this.setCurrentPost(post, tagNames, postImageUrl);
-    };
-
     getTagNames = async (tagIds: number[]) => {
         return await this.api.getTagNames(tagIds);
     };
 
     getPostImage = async (mediaId: number) => {
         return await this.api.getPostImage(mediaId);
-    }
-
-    getPage = async (pageId: number) => {
-        const page = await this.api.getPage(pageId);
-        this.setPageData(page);
     }
 
     setMenuState = (state: MenuState) => {

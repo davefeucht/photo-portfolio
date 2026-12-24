@@ -1,7 +1,7 @@
 import { render, waitFor } from '@testing-library/react';
 import CategoryThumbnail from 'components/CategoryThumbnail/CategoryThumbnail';
 import * as React from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import StateStore from 'StateStore/store';
 import { StoreContext } from 'utils/StoreContext';
 

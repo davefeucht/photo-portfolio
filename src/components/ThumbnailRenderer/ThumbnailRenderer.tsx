@@ -1,6 +1,6 @@
 import { ImageListItem, ImageListItemBar } from '@mui/material';
 import * as React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 
 interface Props {
     id: number;

@@ -1,4 +1,4 @@
-import { Category, Page, Post, SiteInfo, VisiblePost } from "utils/types";
+import { Category, CategoryRouteResponse, Page, Post, PostRouteResponse, SiteInfo, VisiblePost } from "utils/types";
 
 export const imageUrl = 'https://throughapinhole.com/wp-content/uploads/2018/07/DSC_1508.jpg';
 
@@ -8,19 +8,6 @@ export const siteInfo: SiteInfo = {
 };
 
 export const tagNames = ['something', 'somethingelse'];
-
-export const categories: Category[] = [
-    {
-        id: 1,
-        count: 22,
-        description: 'This is Category 1',
-        link: 'http://category/1',
-        name: 'Category 1',
-        slug: 'category1',
-        taxonomy: 'Cityscapes',
-        parent: 0
-    }
-];
 
 export const posts: Post[] = [
     {
@@ -62,6 +49,33 @@ export const posts: Post[] = [
         thumbnail_image: 'http://media/2'
     }
 ];
+
+export const postsWithTagNames: PostRouteResponse[] = posts.map(post => ({
+    post,
+    tagNames: tagNames,
+    postImageUrl: imageUrl
+}));
+
+export const categories: Category[] = [
+    {
+        id: 1,
+        count: 22,
+        description: 'This is Category 1',
+        link: 'http://category/1',
+        name: 'Category 1',
+        slug: 'category1',
+        taxonomy: 'Cityscapes',
+        parent: 0
+    }
+];
+
+export const categoriesWithPosts: CategoryRouteResponse[] = categories.map(
+    category => ({
+        posts: posts.filter(post => post.categories.includes(category.id)),
+        categoryName: category.name,
+        imageUrls: posts.filter(post => post.categories.includes(category.id)).map(post => post.thumbnail_image)
+    })
+);
 
 export const pages: Page[] = [
     {

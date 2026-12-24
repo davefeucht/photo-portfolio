@@ -7,25 +7,20 @@ import './Page.css';
 import PageRenderer from 'components/Page/PageRenderer';
 import { observer } from 'mobx-react';
 import * as React from 'react';
-import { useContext, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { StoreContext } from 'utils/StoreContext';
-import { Store } from 'utils/types';
+import { useRouteLoaderData } from 'react-router';
+import { Page } from 'utils/types';
 
 const Page: React.FC = () => {
-    const { pageId } = useParams();
-    const store = useContext(StoreContext) as Store;
+    const page = useRouteLoaderData<Page>("page");
 
-    useEffect(() => {
-        if (pageId) {
-            store.getPage(parseInt(pageId));
-        }
-    }, [pageId]);
+    if (!page) {
+        return (<></>);
+    }
 
     return (
         <PageRenderer
-            title={store.currentPageData.title?.rendered}
-            content={store.currentPageData.content?.rendered}
+            title={page.title?.rendered}
+            content={page.content?.rendered}
         />
     );
 };

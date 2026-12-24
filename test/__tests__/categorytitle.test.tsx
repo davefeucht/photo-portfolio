@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import CategoryTitle from 'components/CategoryTitle/CategoryTitle';
 import * as React from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 
 const name = 'Test Category';
 

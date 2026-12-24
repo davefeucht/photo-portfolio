@@ -1,6 +1,6 @@
 import StateStore from "StateStore/store";
 
-import { categories, imageUrl, pages, posts, tagNames } from "../data/testData";
+import { categories, imageUrl, pages } from "../data/testData";
 
 jest.mock('utils/WordpressAPI');
 
@@ -44,14 +44,6 @@ describe('State Store', () => {
         expect(store.maxItemsPerPage).toEqual(10);
     });
 
-    it('Should get posts for a category', async () => {
-        const store = new StateStore();
-
-        await store.getPosts(1);
-
-        expect(store.currentCategoryPosts).toEqual(posts.map(post => ({ ...post, thumbnail_image: imageUrl })));
-    });
-
     it('Should get the site informaion', async () => {
         const store = new StateStore();
 
@@ -82,31 +74,6 @@ describe('State Store', () => {
         const categoryImage = await store.getCategoryImage(1);
 
         expect(categoryImage).toEqual(imageUrl);
-    });
-
-    it('Should get a specific post based on id', async () => {
-        const store = new StateStore();
-
-        await store.getPost(posts[0].id);
-
-        expect(store.visiblePost).toEqual({
-            postId: posts[0].id,
-            postTitle: posts[0].title.rendered,
-            tags: posts[0].tags,
-            tagNames: tagNames,
-            fullImageUrl: imageUrl,
-            width: 0,
-            height: 0,
-            featured_media: posts[0].featured_media
-        })
-    });
-
-    it('Should get a specific page based on id', async () => {
-        const store = new StateStore();
-
-        await store.getPage(pages[0].id);
-
-        expect(store.currentPageData).toEqual(pages[0]);
     });
 
     it('Should set the menu state', () => {
