@@ -2,7 +2,10 @@
     "verbose": true,
     "setupFilesAfterEnv": ["<rootDir>/test/setup-jest.ts"],
     "preset": "ts-jest",
-    "testEnvironment": "jsdom",
+    "testEnvironment": "./test/jsdom-with-fetch.ts",
+    "testEnvironmentOptions": {
+        "customExportConditions": [""]
+    },
     "modulePaths": ["<rootDir>"],
     "moduleFileExtensions": ["ts", "js", "tsx", "jsx"],
     "transform": {

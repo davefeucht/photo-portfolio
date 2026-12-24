@@ -5,7 +5,6 @@
 import './Post.css';
 
 import PostRenderer from 'components/Post/PostRenderer';
-import { observer } from 'mobx-react';
 import * as React from 'react';
 import { useNavigate, useParams, useRouteLoaderData } from 'react-router';
 import {
@@ -41,6 +40,4 @@ const Post: React.FC = () => {
     );
 };
 
-Post.displayName = 'Post';
-
-export default observer(Post);
+export default Post;

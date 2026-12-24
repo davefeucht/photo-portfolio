@@ -1,3 +1,43 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`Post Post displays 1`] = `null`;
+exports[`Post Post displays 1`] = `
+<ul
+  class="MuiImageList-root MuiImageList-standard css-dwakge-MuiImageList-root"
+  style="grid-template-columns: repeat(3, 1fr); gap: 0;"
+>
+  <a
+    data-discover="true"
+    href="/category/1/post/1"
+  >
+    <li
+      aria-label="post: Post 1"
+      class="MuiImageListItem-root MuiImageListItem-standard css-ocyigc-MuiImageListItem-root"
+      style="height: 352px; grid-column-end: span 1; grid-row-end: span 1;"
+    >
+      <img
+        alt="Post 1"
+        class="MuiImageListItem-img"
+        loading="lazy"
+        src="http://media/1"
+      />
+    </li>
+  </a>
+  <a
+    data-discover="true"
+    href="/category/1/post/2"
+  >
+    <li
+      aria-label="post: Post 2"
+      class="MuiImageListItem-root MuiImageListItem-standard css-ocyigc-MuiImageListItem-root"
+      style="height: 352px; grid-column-end: span 1; grid-row-end: span 1;"
+    >
+      <img
+        alt="Post 2"
+        class="MuiImageListItem-img"
+        loading="lazy"
+        src="http://media/2"
+      />
+    </li>
+  </a>
+</ul>
+`;

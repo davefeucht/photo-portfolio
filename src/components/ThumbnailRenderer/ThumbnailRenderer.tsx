@@ -22,7 +22,7 @@ const ThumbnailRenderer: React.FC<Props> = ({ id, name, thumbnailUrl, variant })
                     <img
                         src={thumbnailUrl}
                         alt={name}
-                        loading="eager"
+                        loading="lazy"
                     />
                     {variant === 'category' && (
                         <ImageListItemBar
