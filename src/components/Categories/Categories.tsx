@@ -20,12 +20,15 @@ const Categories: React.FC = () => {
         return (<></>);
     }
 
+    const styles = window.getComputedStyle(document.body);
+    const headerHeight = parseInt(styles.getPropertyValue('--title-bar-height') || '56px', 10);
+
     return (
         <ImageList
             gap={0}
             cols={4}
             variant="standard"
-            rowHeight={(window.innerHeight - 64) / 2}
+            rowHeight={(window.innerHeight - headerHeight) / 2}
             sx={{ margin: 0, width: "100vw", height: "100%" }}
         >
             {categories.map(category => {

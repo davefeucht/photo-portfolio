@@ -12,7 +12,7 @@ exports[`Category list displays 1`] = `
     <li
       aria-label="category: Category 1"
       class="MuiImageListItem-root MuiImageListItem-standard css-ocyigc-MuiImageListItem-root"
-      style="height: 352px; grid-column-end: span 1; grid-row-end: span 1;"
+      style="height: 356px; grid-column-end: span 1; grid-row-end: span 1;"
     >
       <img
         alt="Category 1"

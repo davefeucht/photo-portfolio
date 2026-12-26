@@ -11,5 +11,5 @@
 }
 
 .photo-portfolio {
-    height: calc(100% - 64px);
+    height: calc(100% - var(--title-bar-height));
 }

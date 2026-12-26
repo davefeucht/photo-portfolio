@@ -40,7 +40,7 @@ class WordpressAPI implements API {
     };
 
     getCategories = async () => {
-        const getCategoriesURI = `https://${this.siteUrl}/wp-json/wp/v2/categories?exclude=175`;
+        const getCategoriesURI = `https://${this.siteUrl}/wp-json/wp/v2/categories?exclude=175,1`;
 
         const response: CategoriesResponse = await axios.get(getCategoriesURI);
         const categories = response.data;
