@@ -21,11 +21,14 @@ const Category: React.FC = () => {
         return (<></>);
     }
 
+    const styles = window.getComputedStyle(document.body);
+    const headerHeight = parseInt(styles.getPropertyValue('--title-bar-height') || '56px', 10);
+
     return (
         <>
             <ImageList
                 gap={0}
-                rowHeight={(window.innerHeight - 64) / 2}
+                rowHeight={(window.innerHeight - headerHeight) / 2}
                 cols={3}
                 variant="standard"
                 sx={{ margin: 0, width: "100vw", height: "100%" }}

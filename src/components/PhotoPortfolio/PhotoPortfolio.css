@@ -2,7 +2,6 @@
   --number-of-columns: 5;
   --number-of-rows: 2;
   --modal-transition-time: 300ms;
-  --header-height: 56px;
 }
 
 .app {
@@ -12,5 +11,5 @@
 }
 
 .photo-portfolio {
-    height: calc(100% - var(--header-height));
+    height: calc(100% - var(--title-bar-height));
 }

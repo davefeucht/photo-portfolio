@@ -21,7 +21,7 @@ const Categories: React.FC = () => {
     }
 
     const styles = window.getComputedStyle(document.body);
-    const headerHeight = parseInt(styles.getPropertyValue('--header-height') || '56px', 10);
+    const headerHeight = parseInt(styles.getPropertyValue('--title-bar-height') || '56px', 10);
 
     return (
         <ImageList
