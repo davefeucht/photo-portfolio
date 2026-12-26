@@ -12,7 +12,7 @@ exports[`Post Post displays 1`] = `
     <li
       aria-label="post: Post 1"
       class="MuiImageListItem-root MuiImageListItem-standard css-ocyigc-MuiImageListItem-root"
-      style="height: 352px; grid-column-end: span 1; grid-row-end: span 1;"
+      style="height: 356px; grid-column-end: span 1; grid-row-end: span 1;"
     >
       <img
         alt="Post 1"
@@ -29,7 +29,7 @@ exports[`Post Post displays 1`] = `
     <li
       aria-label="post: Post 2"
       class="MuiImageListItem-root MuiImageListItem-standard css-ocyigc-MuiImageListItem-root"
-      style="height: 352px; grid-column-end: span 1; grid-row-end: span 1;"
+      style="height: 356px; grid-column-end: span 1; grid-row-end: span 1;"
     >
       <img
         alt="Post 2"

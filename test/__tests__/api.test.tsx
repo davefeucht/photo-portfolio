@@ -45,7 +45,7 @@ describe("API", () => {
     it('Should get the categories', async () => {
         const api = new WordpressAPI(siteUrl);
 
-        axiosMock.onGet(`https://${siteUrl}/wp-json/wp/v2/categories?exclude=175`).reply(200, categories);
+        axiosMock.onGet(`https://${siteUrl}/wp-json/wp/v2/categories?exclude=175,1`).reply(200, categories);
 
         const returnedCategories = await api.getCategories();
 
