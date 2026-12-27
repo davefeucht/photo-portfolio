@@ -8,6 +8,7 @@ import { StyledEngineProvider, ThemeProvider } from '@mui/material';
 import CssBaseline from '@mui/material/CssBaseline';
 import Categories from 'components/Categories/Categories';
 import Category from 'components/Category/Category';
+import LoadingSpinner from 'components/LoadingSpinner/LoadingSpinner';
 import Page from 'components/Page/Page';
 import PhotoPortfolio from 'components/PhotoPortfolio/PhotoPortfolio';
 import Post from 'components/Post/Post';
@@ -40,14 +41,14 @@ const router = createHashRouter([
                 id: "categories",
                 index: true,
                 element: <Categories />,
-                hydrateFallbackElement: <div>Loading categories...</div>,
+                hydrateFallbackElement: <LoadingSpinner />,
                 loader: async () => await api.getCategories()
             },
             {
                 id: "category",
                 path: "category/:categoryId",
                 element: <Category />,
-                hydrateFallbackElement: <div>Loading category...</div>,
+                hydrateFallbackElement: <LoadingSpinner />,
                 loader: async ({ params }): Promise<CategoryRouteResponse> => {
                     const posts = await api.getPosts(params.categoryId);
                     const categoryName = (await api.getCategory(params.categoryId)).name;
@@ -67,7 +68,7 @@ const router = createHashRouter([
                         index: true,
                         path: "post/:postId",
                         element: <Post />,
-                        hydrateFallbackElement: <div>Loading post...</div>,
+                        hydrateFallbackElement: <LoadingSpinner />,
                         loader: async ({ params }): Promise<PostRouteResponse> => {
                             const post = await api.getPost(params.postId);
                             const tagNames = await api.getTagNames(post.tags);
@@ -86,7 +87,7 @@ const router = createHashRouter([
                 id: "page",
                 path: "page/:pageId",
                 element: <Page />,
-                hydrateFallbackElement: <div>Loading page...</div>,
+                hydrateFallbackElement: <LoadingSpinner />,
                 loader: async ({ params }) => await api.getPage(params.pageId)
             }
         ]
